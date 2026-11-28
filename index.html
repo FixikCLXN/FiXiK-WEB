@@ -1323,7 +1323,7 @@ async function submitApplication(event) {
         return;
     }
 
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         showError('Укажи правильный адрес электронной почты.');
         return;
     }
