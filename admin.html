@@ -399,7 +399,7 @@ button {
         <button
             id="loginButton"
             class="login-button"
-            onclick="login()"
+            type="button" data-action="login"
         >
             Войти
         </button>
@@ -426,7 +426,7 @@ button {
 
             <button
                 class="btn"
-                onclick="logout()"
+                type="button" data-action="logout"
             >
                 Выйти
             </button>
@@ -514,35 +514,35 @@ button {
 
                     <button
                         class="btn btn-purple"
-                        onclick="setFilter('all')"
+                        type="button" data-filter="all"
                     >
                         Все
                     </button>
 
                     <button
                         class="btn"
-                        onclick="setFilter('pending')"
+                        type="button" data-filter="pending"
                     >
                         Ожидают
                     </button>
 
                     <button
                         class="btn"
-                        onclick="setFilter('approved')"
+                        type="button" data-filter="approved"
                     >
                         Одобрены
                     </button>
 
                     <button
                         class="btn"
-                        onclick="setFilter('rejected')"
+                        type="button" data-filter="rejected"
                     >
                         Отклонены
                     </button>
 
                     <button
                         class="btn"
-                        onclick="loadApplications()"
+                        type="button" data-action="refresh"
                     >
                         ↻ Обновить
                     </button>
@@ -977,7 +977,7 @@ function renderApplication(application) {
                         ? `
                             <button
                                 class="btn btn-green"
-                                onclick="changeStatus(${application.id}, 'approved')"
+                                type="button" data-action="status" data-id="${application.id}" data-status="approved"
                             >
                                 ✓ Одобрить
                             </button>
@@ -991,7 +991,7 @@ function renderApplication(application) {
                         ? `
                             <button
                                 class="btn btn-red"
-                                onclick="changeStatus(${application.id}, 'rejected')"
+                                type="button" data-action="status" data-id="${application.id}" data-status="rejected"
                             >
                                 ✕ Отклонить
                             </button>
@@ -1002,7 +1002,7 @@ function renderApplication(application) {
 
                     <button
                         class="btn btn-gray"
-                        onclick="deleteApplication(${application.id})"
+                        type="button" data-action="delete" data-id="${application.id}"
                     >
                         🗑 Удалить
                     </button>
@@ -1193,6 +1193,50 @@ function escapeAttribute(value) {
 // ============================================
 // START
 // ============================================
+
+
+// Обработчик кнопок. Делегирование работает и для карточек,
+// которые создаются заново после фильтрации или обновления.
+document.addEventListener("click", async (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+
+    if (button.dataset.action === "login") {
+        await login();
+        return;
+    }
+
+    if (button.dataset.action === "logout") {
+        await logout();
+        return;
+    }
+
+    if (button.dataset.action === "refresh") {
+        await loadApplications();
+        return;
+    }
+
+    if (button.dataset.filter) {
+        setFilter(button.dataset.filter);
+
+        document.querySelectorAll("[data-filter]").forEach((item) => {
+            item.classList.toggle(
+                "btn-purple",
+                item.dataset.filter === currentFilter
+            );
+        });
+        return;
+    }
+
+    if (button.dataset.action === "status") {
+        await changeStatus(Number(button.dataset.id), button.dataset.status);
+        return;
+    }
+
+    if (button.dataset.action === "delete") {
+        await deleteApplication(Number(button.dataset.id));
+    }
+});
 
 checkSession();
 
