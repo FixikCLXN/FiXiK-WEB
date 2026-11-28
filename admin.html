@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FiXiK WEB — Admin</title>
+
+<meta name="theme-color" content="#08090d">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top right, rgba(125, 70, 255, .12), transparent 35%),
+        #08090d;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.header {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    background: rgba(8,9,13,.85);
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #8b5cff;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-email {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.btn {
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 15px;
+    color: white;
+    background: #171922;
+    border: 1px solid rgba(255,255,255,.08);
+}
+
+.btn:hover {
+    background: #20232f;
+}
+
+.btn-purple {
+    background: #7047ff;
+}
+
+.btn-purple:hover {
+    background: #815cff;
+}
+
+.btn-green {
+    background: #16834b;
+}
+
+.btn-red {
+    background: #a52c3b;
+}
+
+.btn-gray {
+    background: #252733;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+.login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 430px;
+    background: #101117;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 20px 70px rgba(0,0,0,.4);
+}
+
+.login-title {
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 8px;
+}
+
+.login-subtitle {
+    color: #858894;
+    margin-bottom: 25px;
+}
+
+.input {
+    width: 100%;
+    background: #08090d;
+    border: 1px solid rgba(255,255,255,.1);
+    color: white;
+    border-radius: 10px;
+    padding: 13px;
+    outline: none;
+    margin-bottom: 12px;
+}
+
+.input:focus {
+    border-color: #7047ff;
+}
+
+.login-button {
+    width: 100%;
+    padding: 13px;
+    border: 0;
+    border-radius: 10px;
+    background: #7047ff;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.message {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #ff6578;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.dashboard-title {
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 8px;
+}
+
+.dashboard-subtitle {
+    color: #888b97;
+    margin-bottom: 25px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    background: #101117;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.stat-name {
+    color: #858894;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 900;
+}
+
+.panel {
+    background: #101117;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.panel-top {
+    padding: 18px;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.panel-title {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.application {
+    padding: 20px;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.application:last-child {
+    border-bottom: 0;
+}
+
+.application-main {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.application-info {
+    min-width: 0;
+}
+
+.nickname {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.meta {
+    color: #858894;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.status-pending {
+    background: rgba(255,190,50,.12);
+    color: #ffc43d;
+}
+
+.status-approved {
+    background: rgba(40,200,120,.12);
+    color: #45d98d;
+}
+
+.status-rejected {
+    background: rgba(255,70,90,.12);
+    color: #ff6374;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+.about {
+    margin-top: 15px;
+    background: #08090d;
+    border-radius: 10px;
+    padding: 14px;
+    color: #b7b9c3;
+    white-space: pre-wrap;
+    line-height: 1.5;
+}
+
+.recording {
+    display: inline-block;
+    margin-top: 12px;
+    color: #9a7aff;
+    text-decoration: none;
+}
+
+.recording:hover {
+    text-decoration: underline;
+}
+
+.empty {
+    padding: 45px 20px;
+    text-align: center;
+    color: #777a86;
+}
+
+.error {
+    padding: 15px;
+    margin-bottom: 20px;
+    background: rgba(255,70,90,.1);
+    border: 1px solid rgba(255,70,90,.2);
+    border-radius: 10px;
+    color: #ff6878;
+}
+
+@media (max-width: 900px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .application-main {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .header {
+        padding: 0 15px;
+    }
+
+    .user-email {
+        display: none;
+    }
+
+    .container {
+        padding: 20px 15px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .panel-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen" class="login-screen">
+
+    <div class="login-box">
+
+        <div class="login-title">
+            FiXiK <span style="color:#8b5cff;">WEB</span>
+        </div>
+
+        <div class="login-subtitle">
+            Панель администратора
+        </div>
+
+        <input
+            id="email"
+            class="input"
+            type="email"
+            placeholder="Email"
+        >
+
+        <input
+            id="password"
+            class="input"
+            type="password"
+            placeholder="Пароль"
+        >
+
+        <button
+            id="loginButton"
+            class="login-button"
+            onclick="login()"
+        >
+            Войти
+        </button>
+
+        <div id="loginMessage" class="message"></div>
+
+    </div>
+
+</div>
+
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel" class="hidden">
+
+    <header class="header">
+
+        <div class="logo">
+            FiXiK <span>WEB</span>
+        </div>
+
+        <div class="header-right">
+
+            <div id="userEmail" class="user-email"></div>
+
+            <button
+                class="btn"
+                onclick="logout()"
+            >
+                Выйти
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <div class="dashboard-title">
+            Админ-панель
+        </div>
+
+        <div class="dashboard-subtitle">
+            Управление заявками FiXiK CLXN
+        </div>
+
+
+        <div id="globalError" class="error hidden"></div>
+
+
+        <!-- STATS -->
+
+        <div class="stats">
+
+            <div class="stat">
+                <div class="stat-name">
+                    Всего заявок
+                </div>
+
+                <div id="totalCount" class="stat-value">
+                    0
+                </div>
+            </div>
+
+
+            <div class="stat">
+                <div class="stat-name">
+                    Ожидают
+                </div>
+
+                <div id="pendingCount" class="stat-value">
+                    0
+                </div>
+            </div>
+
+
+            <div class="stat">
+                <div class="stat-name">
+                    Одобрено
+                </div>
+
+                <div id="approvedCount" class="stat-value">
+                    0
+                </div>
+            </div>
+
+
+            <div class="stat">
+                <div class="stat-name">
+                    Отклонено
+                </div>
+
+                <div id="rejectedCount" class="stat-value">
+                    0
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- APPLICATIONS -->
+
+        <div class="panel">
+
+            <div class="panel-top">
+
+                <div class="panel-title">
+                    Заявки
+                </div>
+
+                <div class="filters">
+
+                    <button
+                        class="btn btn-purple"
+                        onclick="setFilter('all')"
+                    >
+                        Все
+                    </button>
+
+                    <button
+                        class="btn"
+                        onclick="setFilter('pending')"
+                    >
+                        Ожидают
+                    </button>
+
+                    <button
+                        class="btn"
+                        onclick="setFilter('approved')"
+                    >
+                        Одобрены
+                    </button>
+
+                    <button
+                        class="btn"
+                        onclick="setFilter('rejected')"
+                    >
+                        Отклонены
+                    </button>
+
+                    <button
+                        class="btn"
+                        onclick="loadApplications()"
+                    >
+                        ↻ Обновить
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div id="applicationsList">
+
+                <div class="empty">
+                    Загрузка заявок...
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script>
+
+// ============================================
+// SUPABASE
+// ============================================
+
+const SUPABASE_URL =
+    "https://rbszxmgdralfpmnamiis.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_xSy3FFpe_8XHwJCONDxRtQ_zDlnHkNB";
+
+const supabaseClient =
+    window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_PUBLISHABLE_KEY
+    );
+
+
+// ============================================
+// STATE
+// ============================================
+
+let applications = [];
+
+let currentFilter = "all";
+
+
+// ============================================
+// LOGIN
+// ============================================
+
+async function login() {
+
+    const email =
+        document.getElementById("email").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+    const message =
+        document.getElementById("loginMessage");
+
+    message.textContent = "";
+
+    if (!email || !password) {
+
+        message.textContent =
+            "Введите email и пароль.";
+
+        return;
+    }
+
+    const button =
+        document.getElementById("loginButton");
+
+    button.disabled = true;
+    button.textContent = "Вход...";
+
+
+    const { data, error } =
+        await supabaseClient.auth.signInWithPassword({
+            email,
+            password
+        });
+
+
+    button.disabled = false;
+    button.textContent = "Войти";
+
+
+    if (error) {
+
+        message.textContent =
+            error.message;
+
+        return;
+    }
+
+
+    await checkAdmin(data.user);
+}
+
+
+// ============================================
+// CHECK ADMIN
+// ============================================
+
+async function checkAdmin(user) {
+
+    if (!user) {
+
+        showLogin();
+
+        return;
+    }
+
+
+    const { data, error } =
+        await supabaseClient
+            .from("profiles")
+            .select("user_id, nickname, role, is_admin")
+            .eq("user_id", user.id)
+            .maybeSingle();
+
+
+    if (error) {
+
+        console.error(error);
+
+        showLoginError(
+            "Не удалось проверить права администратора."
+        );
+
+        return;
+    }
+
+
+    if (!data || data.is_admin !== true) {
+
+        await supabaseClient.auth.signOut();
+
+        showLoginError(
+            "У этого аккаунта нет прав администратора."
+        );
+
+        return;
+    }
+
+
+    document
+        .getElementById("loginScreen")
+        .classList.add("hidden");
+
+    document
+        .getElementById("adminPanel")
+        .classList.remove("hidden");
+
+
+    document
+        .getElementById("userEmail")
+        .textContent = user.email || "";
+
+
+    await loadApplications();
+}
+
+
+// ============================================
+// SHOW LOGIN
+// ============================================
+
+function showLogin() {
+
+    document
+        .getElementById("adminPanel")
+        .classList.add("hidden");
+
+    document
+        .getElementById("loginScreen")
+        .classList.remove("hidden");
+}
+
+
+function showLoginError(text) {
+
+    document
+        .getElementById("loginMessage")
+        .textContent = text;
+}
+
+
+// ============================================
+// LOAD APPLICATIONS
+// ============================================
+
+async function loadApplications() {
+
+    const list =
+        document.getElementById("applicationsList");
+
+    list.innerHTML =
+        '<div class="empty">Загрузка заявок...</div>';
+
+
+    const { data, error } =
+        await supabaseClient
+            .from("applications")
+            .select(`
+                id,
+                user_id,
+                nickname,
+                age,
+                discord,
+                about,
+                recording,
+                status,
+                created_at
+            `)
+            .order("created_at", {
+                ascending: false
+            });
+
+
+    if (error) {
+
+        console.error(error);
+
+        showGlobalError(
+            "Не удалось загрузить заявки: " +
+            error.message
+        );
+
+        list.innerHTML =
+            '<div class="empty">Ошибка загрузки.</div>';
+
+        return;
+    }
+
+
+    applications = data || [];
+
+    hideGlobalError();
+
+    updateStats();
+
+    renderApplications();
+}
+
+
+// ============================================
+// STATS
+// ============================================
+
+function updateStats() {
+
+    const total =
+        applications.length;
+
+    const pending =
+        applications.filter(
+            x => x.status === "pending"
+        ).length;
+
+    const approved =
+        applications.filter(
+            x => x.status === "approved"
+        ).length;
+
+    const rejected =
+        applications.filter(
+            x => x.status === "rejected"
+        ).length;
+
+
+    document.getElementById("totalCount")
+        .textContent = total;
+
+    document.getElementById("pendingCount")
+        .textContent = pending;
+
+    document.getElementById("approvedCount")
+        .textContent = approved;
+
+    document.getElementById("rejectedCount")
+        .textContent = rejected;
+}
+
+
+// ============================================
+// FILTER
+// ============================================
+
+function setFilter(filter) {
+
+    currentFilter = filter;
+
+    renderApplications();
+}
+
+
+// ============================================
+// RENDER
+// ============================================
+
+function renderApplications() {
+
+    const list =
+        document.getElementById("applicationsList");
+
+
+    let filtered =
+        applications;
+
+
+    if (currentFilter !== "all") {
+
+        filtered =
+            applications.filter(
+                application =>
+                    application.status === currentFilter
+            );
+    }
+
+
+    if (!filtered.length) {
+
+        list.innerHTML =
+            '<div class="empty">Заявок нет.</div>';
+
+        return;
+    }
+
+
+    list.innerHTML =
+        filtered
+            .map(renderApplication)
+            .join("");
+}
+
+
+// ============================================
+// APPLICATION CARD
+// ============================================
+
+function renderApplication(application) {
+
+    const status =
+        application.status || "pending";
+
+
+    let statusText =
+        "Ожидает";
+
+    if (status === "approved")
+        statusText = "Одобрено";
+
+    if (status === "rejected")
+        statusText = "Отклонено";
+
+
+    const created =
+        application.created_at
+            ? new Date(
+                application.created_at
+              ).toLocaleString("ru-RU")
+            : "—";
+
+
+    const about =
+        application.about
+            ? escapeHtml(application.about)
+            : "Не указано";
+
+
+    const recording =
+        application.recording
+            ? `
+                <a
+                    class="recording"
+                    href="${escapeAttribute(application.recording)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    🎥 Открыть откат
+                </a>
+            `
+            : "";
+
+
+    return `
+        <div class="application">
+
+            <div class="application-main">
+
+                <div class="application-info">
+
+                    <div class="nickname">
+                        ${escapeHtml(application.nickname || "Без ника")}
+                    </div>
+
+                    <div class="meta">
+
+                        Возраст:
+                        ${escapeHtml(String(application.age ?? "—"))}
+                        <br>
+
+                        Discord:
+                        ${escapeHtml(application.discord || "—")}
+                        <br>
+
+                        Дата:
+                        ${escapeHtml(created)}
+
+                    </div>
+
+                    <div class="status status-${escapeAttribute(status)}">
+                        ${statusText}
+                    </div>
+
+                </div>
+
+
+                <div class="actions">
+
+                    ${
+                        status !== "approved"
+                        ? `
+                            <button
+                                class="btn btn-green"
+                                onclick="changeStatus(${application.id}, 'approved')"
+                            >
+                                ✓ Одобрить
+                            </button>
+                        `
+                        : ""
+                    }
+
+
+                    ${
+                        status !== "rejected"
+                        ? `
+                            <button
+                                class="btn btn-red"
+                                onclick="changeStatus(${application.id}, 'rejected')"
+                            >
+                                ✕ Отклонить
+                            </button>
+                        `
+                        : ""
+                    }
+
+
+                    <button
+                        class="btn btn-gray"
+                        onclick="deleteApplication(${application.id})"
+                    >
+                        🗑 Удалить
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="about">
+                <strong>О себе:</strong><br>
+                ${about}
+            </div>
+
+            ${recording}
+
+        </div>
+    `;
+}
+
+
+// ============================================
+// CHANGE STATUS
+// ============================================
+
+async function changeStatus(id, status) {
+
+    const text =
+        status === "approved"
+            ? "одобрить"
+            : "отклонить";
+
+
+    if (!confirm(
+        `Точно ${text} эту заявку?`
+    )) {
+
+        return;
+    }
+
+
+    const { error } =
+        await supabaseClient
+            .from("applications")
+            .update({
+                status: status
+            })
+            .eq("id", id);
+
+
+    if (error) {
+
+        console.error(error);
+
+        showGlobalError(
+            "Не удалось изменить статус: " +
+            error.message
+        );
+
+        return;
+    }
+
+
+    await loadApplications();
+}
+
+
+// ============================================
+// DELETE
+// ============================================
+
+async function deleteApplication(id) {
+
+    if (!confirm(
+        "Удалить эту заявку навсегда?"
+    )) {
+
+        return;
+    }
+
+
+    const { error } =
+        await supabaseClient
+            .from("applications")
+            .delete()
+            .eq("id", id);
+
+
+    if (error) {
+
+        console.error(error);
+
+        showGlobalError(
+            "Не удалось удалить заявку: " +
+            error.message
+        );
+
+        return;
+    }
+
+
+    await loadApplications();
+}
+
+
+// ============================================
+// LOGOUT
+// ============================================
+
+async function logout() {
+
+    await supabaseClient.auth.signOut();
+
+    applications = [];
+
+    showLogin();
+}
+
+
+// ============================================
+// SESSION CHECK
+// ============================================
+
+async function checkSession() {
+
+    const {
+        data: {
+            session
+        }
+    } = await supabaseClient.auth.getSession();
+
+
+    if (session?.user) {
+
+        await checkAdmin(session.user);
+
+    } else {
+
+        showLogin();
+    }
+}
+
+
+// ============================================
+// ERRORS
+// ============================================
+
+function showGlobalError(text) {
+
+    const element =
+        document.getElementById("globalError");
+
+    element.textContent = text;
+
+    element.classList.remove("hidden");
+}
+
+
+function hideGlobalError() {
+
+    document
+        .getElementById("globalError")
+        .classList.add("hidden");
+}
+
+
+// ============================================
+// SECURITY HELPERS
+// ============================================
+
+function escapeHtml(value) {
+
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+
+function escapeAttribute(value) {
+
+    return escapeHtml(value);
+}
+
+
+// ============================================
+// START
+// ============================================
+
+checkSession();
+
+</script>
+
+</body>
+</html>
