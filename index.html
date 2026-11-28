@@ -1063,6 +1063,9 @@ footer p {
                 <input type="text" id="nickname" placeholder="Игровой ник (например, Valera Fixik)" maxlength="32" autocomplete="off" required>
             </div>
             <div class="form-group">
+                <input type="email" id="applicantEmail" placeholder="Твоя электронная почта" maxlength="254" autocomplete="email" required>
+            </div>
+            <div class="form-group">
                 <input type="text" id="age" placeholder="Возраст" inputmode="numeric" maxlength="2" required>
             </div>
             <div class="form-group">
@@ -1295,6 +1298,7 @@ async function submitApplication(event) {
     event.preventDefault();
 
     const nickname = document.getElementById('nickname').value.trim();
+    const email = document.getElementById('applicantEmail').value.trim().toLowerCase();
     const age = document.getElementById('age').value.trim();
     const discordName = document.getElementById('discordName').value.trim();
     const recording = document.getElementById('recording').value.trim();
@@ -1316,6 +1320,11 @@ async function submitApplication(event) {
 
     if (!/^[A-Za-z]+(?: [A-Za-z]+)*$/.test(nickname)) {
         showError('Ник должен содержать только английские буквы и пробелы. Пример: Valera Fixik.');
+        return;
+    }
+
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+        showError('Укажи правильный адрес электронной почты.');
         return;
     }
 
@@ -1359,6 +1368,7 @@ async function submitApplication(event) {
             },
             body: JSON.stringify({
                 nickname: nickname,
+                email: email,
                 age: Number(age),
                 discord: discordName,
                 recording: recording,
