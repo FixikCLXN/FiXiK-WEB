@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -6,204 +7,791 @@
 <title>FiXiK CLXN — Majestic RP</title>
 <meta name="description" content="FiXiK CLXN — клан Majestic RP, сервер Memphis.">
 <meta name="theme-color" content="#08090d">
-<meta property="og:title" content="FiXiK CLXN — Majestic RP">
-<meta property="og:description" content="Клан Majestic RP, сервер Memphis. Подай заявку!">
-<meta property="og:type" content="website">
-<meta property="og:image" content="logo.png">
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#08090d;--panel:#11131b;--purple:#8b5cf6;--purple-light:#b49aff;--accent-ink:#fff;--white:#f5f5f7;--gray:#9293a0;--border:rgba(255,255,255,.08)}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--white);font-family:'DM Sans',system-ui,sans-serif;overflow-x:hidden;min-height:100vh}
-a{text-decoration:none;color:inherit}
-button{font-family:inherit;border:none;cursor:pointer;color:inherit}
-input,textarea{font-family:inherit}
-:focus-visible{outline:2px solid var(--purple-light);outline-offset:3px}
- 
-.navbar{position:fixed;top:0;left:0;width:100%;min-height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 8%;z-index:1000;background:rgba(8,9,13,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
-.logo{display:flex;align-items:center;gap:12px;cursor:pointer;background:transparent}
-.logo-icon{width:43px;height:43px;border-radius:50%;object-fit:contain;background:#11131b;box-shadow:0 0 25px rgba(139,92,246,.25)}
-.logo-text{font-family:'Orbitron',sans-serif;font-weight:700;letter-spacing:2px}
-.nav-links{display:flex;gap:25px;align-items:center}
-.tab-btn{position:relative;background:transparent;color:#a7a7b3;font-size:13px;padding:8px 0;transition:.3s}
-.tab-btn:hover,.tab-btn.active{color:#fff}
-.tab-btn.active::after{content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--purple)}
-.settings-button{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.06);color:#fff;font-size:22px;transition:.3s}
-.settings-button:hover{background:var(--purple);color:var(--accent-ink);transform:rotate(45deg)}
- 
-main{min-height:100vh}
-.tab-page{display:none}
-.tab-page.active{display:block;animation:pageIn .45s ease both}
-@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
- 
-.hero{min-height:100vh;position:relative;display:flex;align-items:center;padding:120px 10% 90px;background:linear-gradient(90deg,rgba(8,9,13,.98) 0%,rgba(8,9,13,.82) 45%,rgba(8,9,13,.55) 100%),linear-gradient(0deg,#08090d 0%,transparent 40%),url('logo.png');background-size:cover,cover,72%;background-repeat:no-repeat;background-position:center,center,right center}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 50%,rgba(124,58,237,.14),transparent 38%);pointer-events:none}
-.hero-content{position:relative;z-index:2;max-width:750px}
-.label{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(167,139,250,.3);padding:9px 14px;color:var(--purple-light);font-size:10px;letter-spacing:3px;border-radius:4px;margin-bottom:25px}
-.label-dot{width:7px;height:7px;background:var(--purple-light);border-radius:50%;box-shadow:0 0 10px var(--purple-light)}
-.hero h1{font-family:'Orbitron',sans-serif;font-size:clamp(48px,8vw,100px);line-height:1.08;font-weight:800;letter-spacing:-3px}
-.hero h1 span{color:var(--purple-light);text-shadow:0 0 45px rgba(139,92,246,.3)}
-.hero-description{color:#a7a7b3;font-size:15px;line-height:1.8;max-width:510px;margin-top:24px}
-.hero-buttons{display:flex;gap:14px;margin-top:35px;flex-wrap:wrap}
-.button-primary,.button-secondary{padding:16px 25px;border-radius:6px;font-size:12px;font-weight:700;letter-spacing:1px;display:inline-flex;align-items:center;justify-content:center;transition:.3s}
-.button-primary{background:var(--purple);color:var(--accent-ink)}
-.button-primary:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(139,92,246,.3)}
-.button-primary:disabled{opacity:.6;cursor:wait;transform:none}
-.button-secondary{border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.03)}
-.button-secondary:hover{background:rgba(255,255,255,.08)}
-.stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;column-gap:50px;max-width:650px;margin-top:65px;border-top:1px solid var(--border);padding-top:25px}
-.stat h2{font-family:'Orbitron',sans-serif;font-size:25px}
-.stat p{color:var(--gray);font-size:10px;letter-spacing:2px;margin-top:8px}
- 
-section.content-section{padding:135px 10% 90px;min-height:100vh}
-.section-heading{margin-bottom:55px}
-.section-tag{font-size:10px;letter-spacing:4px;color:var(--purple-light);margin-bottom:15px}
-.section-heading h2{font-family:'Orbitron',sans-serif;font-size:clamp(30px,4vw,48px)}
-.section-heading p{color:var(--gray);margin-top:15px;line-height:1.8;max-width:600px}
- 
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
-.about-card{padding:35px;background:var(--panel);border:1px solid var(--border);border-radius:12px;transition:.3s}
-.about-card:hover{border-color:rgba(167,139,250,.35);transform:translateY(-5px)}
-.about-card .icon{font-size:25px;margin-bottom:20px}
-.about-card h3{font-family:'Orbitron',sans-serif;font-size:17px;margin-bottom:13px}
-.about-card p{color:var(--gray);line-height:1.8;font-size:13px}
- 
-.timeline{position:relative;max-width:1000px;margin:0 auto;padding:10px 0}
-.timeline::before{content:"";position:absolute;left:31px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,transparent,rgba(139,92,246,.65) 5%,rgba(139,92,246,.3) 90%,transparent)}
-.timeline-item{position:relative;padding-left:90px;margin-bottom:30px}
-.timeline-item:last-child{margin-bottom:0}
-.timeline-marker{position:absolute;left:13px;top:30px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#171321;border:2px solid var(--purple);color:var(--purple-light);font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;z-index:2;box-shadow:0 0 22px rgba(139,92,246,.22)}
-.timeline-card{position:relative;padding:28px 32px;background:linear-gradient(120deg,#13141e,#101117);border:1px solid var(--border);border-radius:13px;overflow:hidden;transition:.3s}
-.timeline-card:hover{transform:translateX(5px);border-color:rgba(139,92,246,.45)}
-.timeline-card::after{content:"";position:absolute;top:0;right:0;width:3px;height:100%;background:var(--purple);opacity:.5}
-.timeline-top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:16px}
-.timeline-badge{display:inline-block;font-family:'Orbitron',sans-serif;font-size:10px;color:var(--purple-light);background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.2);padding:7px 11px;border-radius:4px;letter-spacing:1px}
-.timeline-server{color:var(--gray);font-size:10px;letter-spacing:2px;text-transform:uppercase}
-.timeline-card h3{font-family:'Orbitron',sans-serif;font-size:clamp(17px,2.5vw,23px);margin-bottom:12px}
-.timeline-card p{color:var(--gray);font-size:13px;line-height:1.9;max-width:760px}
-.timeline-card.current{background:linear-gradient(120deg,rgba(65,39,110,.25),#11131b 70%);border-color:rgba(139,92,246,.35)}
-.timeline-card.current .timeline-badge{color:var(--accent-ink);background:var(--purple)}
- 
-.staff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;align-items:start}
-.staff-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:.3s}
-.staff-card:not(.empty-card):hover{border-color:rgba(139,92,246,.5);box-shadow:0 15px 50px rgba(0,0,0,.3)}
-.staff-card-header{width:100%;padding:35px 30px;background:transparent;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.staff-info{display:flex;align-items:center;gap:18px}
-.staff-number{width:58px;height:58px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:12px;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.25);color:var(--purple-light);font-family:'Orbitron',sans-serif;font-size:14px;font-weight:700}
-.staff-card h3{font-family:'Orbitron',sans-serif;font-size:19px;margin-bottom:6px}
-.staff-role-description{color:var(--gray);font-size:12px}
-.staff-arrow{color:var(--purple-light);font-size:22px;transition:transform .3s}
-.staff-card.open .staff-arrow{transform:rotate(180deg)}
-.staff-members{max-height:0;overflow:hidden;opacity:0;transition:max-height .45s ease,opacity .3s ease,padding .3s ease}
-.staff-card.open .staff-members{max-height:500px;opacity:1;padding:0 30px 25px}
-.member{display:flex;align-items:center;gap:12px;padding:13px 15px;margin-top:8px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);border-radius:8px;color:#d7d7df;font-size:13px}
-.member-dot{width:7px;height:7px;border-radius:50%;background:var(--purple);box-shadow:0 0 8px var(--purple)}
-.empty-card{border-style:dashed;border-color:rgba(255,255,255,.09)}
-.empty-card .staff-number{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.08);color:#8a8c9a}
-.empty-card .staff-role-description,.empty-status{color:#8a8c9a}
-.empty-status{font-size:12px;padding:0 30px 30px}
- 
-.modal-overlay{position:fixed;inset:0;background:rgba(8,9,13,.85);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;z-index:2000;padding:20px}
-.modal-overlay.active{display:flex}
-.modal-box{background:var(--panel);border:1px solid rgba(139,92,246,.3);border-radius:14px;padding:35px;max-width:460px;width:100%;max-height:90vh;overflow-y:auto;position:relative;box-shadow:0 20px 80px rgba(0,0,0,.5)}
-.modal-close{position:absolute;top:18px;right:20px;background:transparent;color:var(--gray);font-size:25px}
-.modal-box h3{font-family:'Orbitron',sans-serif;font-size:20px;margin-bottom:8px}
-.modal-box p{color:var(--gray);font-size:13px;margin-bottom:20px;line-height:1.6}
-.form-group{margin-bottom:15px}
-.form-group input,.form-group textarea{width:100%;padding:13px 14px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--white);font-size:13px;outline:none;resize:vertical}
-.form-group input:focus,.form-group textarea:focus{border-color:var(--purple);box-shadow:0 0 0 2px rgba(139,92,246,.2)}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.form-note{color:var(--gray);font-size:11px;line-height:1.6;margin-top:14px}
-.criteria-box{background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:9px;padding:15px 16px;margin:18px 0 20px}
-.criteria-title{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:1px;color:var(--purple-light);margin-bottom:10px}
-.criteria-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.055);font-size:12px}
-.criteria-row:last-child{border-bottom:0}
-.criteria-row span{color:var(--gray)}
-.criteria-row strong{color:#e9e9ef;text-align:right}
-.form-error,.form-success{display:none;font-size:12px;line-height:1.5;margin-bottom:12px}
-.form-error{color:#f87171}
-.form-success{color:#6ee7a5}
-.form-error.active,.form-success.active{display:block}
- 
-.settings-panel{position:fixed;top:90px;right:25px;width:290px;padding:25px;background:#11131b;border:1px solid var(--border);border-radius:14px;z-index:3000;box-shadow:0 15px 60px #0009;display:none}
-.settings-panel.active{display:block}
-.settings-panel h3{font-family:'Orbitron',sans-serif;font-size:16px;margin-bottom:12px}
-.color-options{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:15px}
-.color-option{width:42px;height:42px;border-radius:50%;border:3px solid rgba(255,255,255,.15);transition:.2s}
-.color-option:hover{transform:scale(1.12);border-color:#fff}
-.settings-caption{font-size:11px;color:var(--gray);margin-top:15px;line-height:1.6}
-.settings-reset{margin-top:15px;background:rgba(255,255,255,.07);padding:10px;width:100%;border-radius:6px;font-size:11px}
- 
-footer{padding:35px 10%;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:20px}
-footer p{color:var(--gray);font-size:11px}
-.footer-logo{font-family:'Orbitron',sans-serif;font-size:13px;letter-spacing:2px}
- 
-@media(max-width:900px){
-.navbar{min-height:auto;flex-wrap:wrap;padding:12px 5%;gap:12px}
-.nav-links{width:100%;overflow-x:auto;padding-bottom:4px;gap:15px;scrollbar-width:none}
-.nav-links::-webkit-scrollbar{display:none}
-.tab-btn{white-space:nowrap}
-.hero{padding:150px 7% 90px;background-size:cover,cover,85%}
-section.content-section{padding:145px 7% 80px}
-.about-grid,.staff-grid{grid-template-columns:1fr}
-.stats{column-gap:25px}}
-@media(max-width:550px){
-.logo-text{font-size:13px}
-.logo-icon{width:38px;height:38px}
-.hero h1{letter-spacing:-2px}
-.hero-buttons{flex-direction:column;align-items:stretch}
-.button-primary,.button-secondary{width:100%}
-.stats{grid-template-columns:1fr;row-gap:20px}
-footer{flex-direction:column;text-align:center}
-.timeline::before{left:17px}
-.timeline-item{padding-left:48px;margin-bottom:20px}
-.timeline-marker{left:0;width:36px;height:36px}
-.timeline-card{padding:22px 20px}
-.modal-box{padding:28px 22px}
-.staff-card-header{padding:28px 22px}
-.staff-card.open .staff-members{padding:0 22px 20px}
-.staff-number{width:50px;height:50px}
-.staff-card h3{font-size:16px}
-.empty-status{padding:0 22px 25px}
-.criteria-row{align-items:flex-start}
-.criteria-row strong{max-width:60%}
-.settings-panel{right:12px;left:12px;width:auto}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root {
+    --bg:#08090d;
+    --panel:#11131b;
+    --purple:#8b5cf6;
+    --purple-light:#b49aff;
+    --accent-ink:#ffffff;
+    --white:#f5f5f7;
+    --gray:#9293a0;
+    --border:rgba(255,255,255,.08);
+}
+
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+    background:var(--bg);
+    color:var(--white);
+    font-family:'DM Sans',sans-serif;
+    overflow-x:hidden;
+    min-height:100vh;
+}
+a {text-decoration:none;color:inherit}
+button {font-family:inherit;border:none;cursor:pointer;color:inherit}
+input,textarea {font-family:inherit}
+
+.navbar {
+    position:fixed;
+    top:0;left:0;
+    width:100%;
+    min-height:78px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 8%;
+    z-index:1000;
+    background:rgba(8,9,13,.88);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+}
+.logo {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    cursor:pointer;
+}
+.logo-icon {
+    width:43px;height:43px;
+    border-radius:50%;
+    object-fit:contain;
+    background:#11131b;
+    box-shadow:0 0 25px rgba(139,92,246,.25);
+}
+.logo-text {
+    font-family:'Orbitron',sans-serif;
+    font-weight:700;
+    letter-spacing:2px;
+}
+.nav-links {
+    display:flex;
+    gap:25px;
+    align-items:center;
+}
+.tab-btn {
+    position:relative;
+    background:transparent;
+    color:#a7a7b3;
+    font-size:13px;
+    padding:8px 0;
+    transition:.3s;
+}
+.tab-btn:hover,.tab-btn.active {color:white}
+.tab-btn.active::after {
+    content:"";
+    position:absolute;
+    bottom:0;left:0;
+    width:100%;height:2px;
+    background:var(--purple);
+}
+.nav-button {
+    padding:12px 20px;
+    background:var(--purple);
+    color:var(--accent-ink);
+    border-radius:7px;
+    font-size:12px;
+    font-weight:700;
+    transition:.3s;
+}
+.nav-button:hover {
+    background:var(--purple-light);
+    box-shadow:0 0 25px rgba(139,92,246,.3);
+}
+.settings-button {
+    width:40px;height:40px;
+    border-radius:10px;
+    background:rgba(255,255,255,.06);
+    color:white;
+    font-size:22px;
+    transition:.3s;
+}
+.settings-button:hover {
+    background:var(--purple);
+    color:var(--accent-ink);
+    transform:rotate(45deg);
+}
+
+main {min-height:100vh}
+.tab-page {display:none}
+.tab-page.active {display:block}
+
+.hero {
+    min-height:100vh;
+    position:relative;
+    display:flex;
+    align-items:center;
+    padding:120px 10% 90px;
+    background:
+        linear-gradient(90deg,rgba(8,9,13,.98) 0%,rgba(8,9,13,.82) 45%,rgba(8,9,13,.55) 100%),
+        linear-gradient(0deg,#08090d 0%,transparent 40%),
+        url('logo.png');
+    background-size:cover,cover,72%;
+    background-repeat:no-repeat;
+    background-position:center,center,right center;
+}
+.hero::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at 75% 50%,rgba(124,58,237,.14),transparent 38%);
+    pointer-events:none;
+}
+.hero-content {
+    position:relative;
+    z-index:2;
+    max-width:750px;
+}
+.label {
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    border:1px solid rgba(167,139,250,.3);
+    padding:9px 14px;
+    color:var(--purple-light);
+    font-size:10px;
+    letter-spacing:3px;
+    border-radius:4px;
+    margin-bottom:25px;
+}
+.label-dot {
+    width:7px;height:7px;
+    background:var(--purple-light);
+    border-radius:50%;
+    box-shadow:0 0 10px var(--purple-light);
+}
+.hero h1 {
+    font-family:'Orbitron',sans-serif;
+    font-size:clamp(48px,8vw,100px);
+    line-height:1.08;
+    font-weight:800;
+    letter-spacing:-3px;
+}
+.hero h1 span {
+    color:var(--purple-light);
+    text-shadow:0 0 45px rgba(139,92,246,.3);
+}
+.hero-description {
+    color:#a7a7b3;
+    font-size:15px;
+    line-height:1.8;
+    max-width:510px;
+    margin-top:24px;
+}
+.hero-buttons {
+    display:flex;
+    gap:14px;
+    margin-top:35px;
+    flex-wrap:wrap;
+}
+.button-primary,.button-secondary {
+    padding:16px 25px;
+    border-radius:6px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    transition:.3s;
+}
+.button-primary {
+    background:var(--purple);
+    color:var(--accent-ink);
+}
+.button-primary:hover {
+    transform:translateY(-3px);
+    box-shadow:0 10px 30px rgba(139,92,246,.3);
+}
+.button-primary:disabled {
+    opacity:.6;
+    cursor:wait;
+    transform:none;
+}
+.button-secondary {
+    border:1px solid rgba(255,255,255,.15);
+    background:rgba(255,255,255,.03);
+}
+.button-secondary:hover {background:rgba(255,255,255,.08)}
+.stats {
+    display:grid;
+    grid-template-columns:repeat(3,auto);
+    justify-content:start;
+    column-gap:50px;
+    max-width:650px;
+    margin-top:65px;
+    border-top:1px solid var(--border);
+    padding-top:25px;
+}
+.stat h2 {
+    font-family:'Orbitron',sans-serif;
+    font-size:25px;
+}
+.stat p {
+    color:var(--gray);
+    font-size:10px;
+    letter-spacing:2px;
+    margin-top:8px;
+}
+
+section.content-section {
+    padding:135px 10% 90px;
+    min-height:100vh;
+}
+.section-heading {margin-bottom:55px}
+.section-tag {
+    font-size:10px;
+    letter-spacing:4px;
+    color:var(--purple-light);
+    margin-bottom:15px;
+}
+.section-heading h2 {
+    font-family:'Orbitron',sans-serif;
+    font-size:clamp(30px,4vw,48px);
+}
+.section-heading p {
+    color:var(--gray);
+    margin-top:15px;
+    line-height:1.8;
+    max-width:600px;
+}
+
+.about-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+.about-card {
+    padding:35px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    transition:.3s;
+    position:relative;
+    overflow:hidden;
+}
+.about-card:hover {
+    border-color:rgba(167,139,250,.35);
+    transform:translateY(-5px);
+}
+.about-card .icon {
+    font-size:25px;
+    margin-bottom:20px;
+}
+.about-card h3 {
+    font-family:'Orbitron',sans-serif;
+    font-size:17px;
+    margin-bottom:13px;
+}
+.about-card p {
+    color:var(--gray);
+    line-height:1.8;
+    font-size:13px;
+}
+
+.timeline {
+    position:relative;
+    max-width:1000px;
+    margin:0 auto;
+    padding:10px 0;
+}
+.timeline::before {
+    content:"";
+    position:absolute;
+    left:31px;
+    top:0;bottom:0;
+    width:2px;
+    background:linear-gradient(to bottom,transparent,rgba(139,92,246,.65) 5%,rgba(139,92,246,.3) 90%,transparent);
+}
+.timeline-item {
+    position:relative;
+    padding-left:90px;
+    margin-bottom:30px;
+}
+.timeline-item:last-child {margin-bottom:0}
+.timeline-marker {
+    position:absolute;
+    left:13px;top:30px;
+    width:38px;height:38px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    background:#171321;
+    border:2px solid var(--purple);
+    color:var(--purple-light);
+    font-family:'Orbitron',sans-serif;
+    font-size:10px;
+    font-weight:700;
+    z-index:2;
+    box-shadow:0 0 22px rgba(139,92,246,.22);
+}
+.timeline-card {
+    position:relative;
+    padding:28px 32px;
+    background:linear-gradient(120deg,#13141e,#101117);
+    border:1px solid var(--border);
+    border-radius:13px;
+    overflow:hidden;
+    transition:.3s;
+}
+.timeline-card:hover {
+    transform:translateX(5px);
+    border-color:rgba(139,92,246,.45);
+}
+.timeline-card::after {
+    content:"";
+    position:absolute;
+    top:0;right:0;
+    width:3px;height:100%;
+    background:var(--purple);
+    opacity:.5;
+}
+.timeline-top {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:16px;
+}
+.timeline-badge {
+    display:inline-block;
+    font-family:'Orbitron',sans-serif;
+    font-size:10px;
+    color:var(--purple-light);
+    background:rgba(139,92,246,.12);
+    border:1px solid rgba(139,92,246,.2);
+    padding:7px 11px;
+    border-radius:4px;
+    letter-spacing:1px;
+}
+.timeline-server {
+    color:var(--gray);
+    font-size:10px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+.timeline-card h3 {
+    font-family:'Orbitron',sans-serif;
+    font-size:clamp(17px,2.5vw,23px);
+    margin-bottom:12px;
+}
+.timeline-card p {
+    color:var(--gray);
+    font-size:13px;
+    line-height:1.9;
+    max-width:760px;
+}
+.timeline-card.current {
+    background:linear-gradient(120deg,rgba(65,39,110,.25),#11131b 70%);
+    border-color:rgba(139,92,246,.35);
+}
+.timeline-card.current .timeline-badge {
+    color:var(--accent-ink);
+    background:var(--purple);
+}
+
+.staff-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+    align-items:start;
+}
+.staff-card {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:16px;
+    overflow:hidden;
+    transition:.3s;
+}
+.staff-card:not(.empty-card):hover {
+    border-color:rgba(139,92,246,.5);
+    box-shadow:0 15px 50px rgba(0,0,0,.3);
+}
+.staff-card-header {
+    width:100%;
+    padding:35px 30px;
+    background:transparent;
+    text-align:left;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+.staff-info {
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+.staff-number {
+    width:58px;height:58px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:12px;
+    background:rgba(139,92,246,.12);
+    border:1px solid rgba(139,92,246,.25);
+    color:var(--purple-light);
+    font-family:'Orbitron',sans-serif;
+    font-size:14px;
+    font-weight:700;
+}
+.staff-card h3 {
+    font-family:'Orbitron',sans-serif;
+    font-size:19px;
+    margin-bottom:6px;
+}
+.staff-role-description {
+    color:var(--gray);
+    font-size:12px;
+}
+.staff-arrow {
+    color:var(--purple-light);
+    font-size:22px;
+    transition:transform .3s;
+}
+.staff-card.open .staff-arrow {transform:rotate(180deg)}
+.staff-members {
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition:max-height .45s ease,opacity .3s ease,padding .3s ease;
+}
+.staff-card.open .staff-members {
+    max-height:500px;
+    opacity:1;
+    padding:0 30px 25px;
+}
+.member {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:13px 15px;
+    margin-top:8px;
+    background:rgba(255,255,255,.025);
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:8px;
+    color:#d7d7df;
+    font-size:13px;
+}
+.member-dot {
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--purple);
+    box-shadow:0 0 8px var(--purple);
+}
+.empty-card {
+    border-style:dashed;
+    border-color:rgba(255,255,255,.09);
+    cursor:default;
+}
+.empty-card .staff-card-header {cursor:default}
+.empty-card .staff-number {
+    background:rgba(255,255,255,.035);
+    border-color:rgba(255,255,255,.08);
+    color:#777987;
+}
+.empty-card .staff-role-description {color:#777987}
+.empty-card .staff-arrow {display:none}
+.empty-status {
+    color:#777987;
+    font-size:12px;
+    padding:0 30px 30px;
+}
+
+.modal-overlay {
+    position:fixed;
+    inset:0;
+    background:rgba(8,9,13,.85);
+    backdrop-filter:blur(10px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:2000;
+    padding:20px;
+}
+.modal-overlay.active {display:flex}
+.modal-box {
+    background:var(--panel);
+    border:1px solid rgba(139,92,246,.3);
+    border-radius:14px;
+    padding:35px;
+    max-width:460px;
+    width:100%;
+    max-height:90vh;
+    overflow-y:auto;
+    position:relative;
+    box-shadow:0 20px 80px rgba(0,0,0,.5);
+}
+.modal-close {
+    position:absolute;
+    top:18px;right:20px;
+    background:transparent;
+    color:var(--gray);
+    font-size:25px;
+}
+.modal-box h3 {
+    font-family:'Orbitron',sans-serif;
+    font-size:20px;
+    margin-bottom:8px;
+}
+.modal-box p {
+    color:var(--gray);
+    font-size:13px;
+    margin-bottom:20px;
+    line-height:1.6;
+}
+.form-group {margin-bottom:15px}
+.form-group input,.form-group textarea {
+    width:100%;
+    padding:13px 14px;
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:6px;
+    color:var(--white);
+    font-size:13px;
+    outline:none;
+    resize:vertical;
+}
+.form-group input:focus,.form-group textarea:focus {
+    border-color:var(--purple);
+    box-shadow:0 0 0 2px rgba(139,92,246,.1);
+}
+.form-note {
+    color:var(--gray);
+    font-size:11px;
+    line-height:1.6;
+    margin-top:14px;
+}
+
+.criteria-box {
+    background:rgba(255,255,255,.025);
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:15px 16px;
+    margin:18px 0 20px;
+}
+.criteria-title {
+    font-family:'Orbitron',sans-serif;
+    font-size:11px;
+    letter-spacing:1px;
+    color:var(--purple-light);
+    margin-bottom:10px;
+}
+.criteria-row {
+    display:flex;
+    justify-content:space-between;
+    gap:14px;
+    padding:9px 0;
+    border-bottom:1px solid rgba(255,255,255,.055);
+    font-size:12px;
+}
+.criteria-row:last-child {border-bottom:0}
+.criteria-row span {color:var(--gray)}
+.criteria-row strong {color:#e9e9ef;text-align:right}
+.form-error {
+    display:none;
+    color:#f87171;
+    font-size:12px;
+    line-height:1.5;
+    margin-bottom:12px;
+}
+.form-error.active {display:block}
+.form-success {
+    display:none;
+    color:#6ee7a5;
+    font-size:12px;
+    line-height:1.6;
+    margin-bottom:12px;
+}
+.form-success.active {display:block}
+
+.settings-panel {
+    position:fixed;
+    top:90px;
+    right:25px;
+    width:290px;
+    padding:25px;
+    background:#11131b;
+    border:1px solid var(--border);
+    border-radius:14px;
+    z-index:3000;
+    box-shadow:0 15px 60px #0009;
+    display:none;
+}
+.settings-panel.active {display:block}
+.settings-panel h3 {
+    font-family:'Orbitron',sans-serif;
+    font-size:16px;
+    margin-bottom:12px;
+}
+.color-options {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    margin-top:15px;
+}
+.color-option {
+    width:42px;height:42px;
+    border-radius:50%;
+    border:3px solid rgba(255,255,255,.15);
+    cursor:pointer;
+    transition:.2s;
+}
+.color-option:hover {
+    transform:scale(1.12);
+    border-color:white;
+}
+.settings-caption {
+    font-size:11px;
+    color:var(--gray);
+    margin-top:15px;
+    line-height:1.6;
+}
+.settings-reset {
+    margin-top:15px;
+    background:rgba(255,255,255,.07);
+    padding:10px;
+    width:100%;
+    border-radius:6px;
+    font-size:11px;
+}
+
+footer {
+    padding:35px 10%;
+    border-top:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+footer p {
+    color:var(--gray);
+    font-size:11px;
+}
+.footer-logo {
+    font-family:'Orbitron',sans-serif;
+    font-size:13px;
+    letter-spacing:2px;
+}
+
+@media(max-width:900px) {
+    .navbar {
+        min-height:auto;
+        flex-wrap:wrap;
+        padding:12px 5%;
+        gap:12px;
+    }
+    .nav-links {
+        width:100%;
+        overflow-x:auto;
+        padding-bottom:4px;
+        gap:15px;
+        scrollbar-width:none;
+    }
+    .nav-links::-webkit-scrollbar {display:none}
+    .tab-btn {white-space:nowrap}
+    .hero {
+        padding-top:150px;
+        padding-left:7%;
+        padding-right:7%;
+        background-size:cover,cover,85%;
+    }
+    section.content-section {padding:145px 7% 80px}
+    .about-grid {grid-template-columns:1fr}
+    .staff-grid {grid-template-columns:1fr}
+    .stats {column-gap:25px}
+}
+@media(max-width:550px) {
+    .logo-text {font-size:13px}
+    .logo-icon {width:38px;height:38px}
+    .hero h1 {letter-spacing:-2px}
+    .hero-buttons {
+        flex-direction:column;
+        align-items:stretch;
+    }
+    .button-primary,.button-secondary {width:100%}
+    .stats {
+        grid-template-columns:1fr;
+        row-gap:20px;
+    }
+    footer {
+        flex-direction:column;
+        text-align:center;
+    }
+    .timeline::before {left:17px}
+    .timeline-item {
+        padding-left:48px;
+        margin-bottom:20px;
+    }
+    .timeline-marker {
+        left:0;
+        width:36px;height:36px;
+    }
+    .timeline-card {padding:22px 20px}
+    .modal-box {padding:28px 22px}
+    .staff-card-header {padding:28px 22px}
+    .staff-card.open .staff-members {
+        padding:0 22px 20px;
+    }
+    .staff-number {
+        width:50px;height:50px;
+    }
+    .staff-card h3 {font-size:16px}
+    .empty-status {padding:0 22px 25px}
+    .criteria-row {align-items:flex-start}
+    .criteria-row strong {max-width:60%}
+}
 </style>
 </head>
+
 <body>
- 
-<nav class="navbar" aria-label="Основная навигация">
-    <button class="logo" onclick="openTab('home')" aria-label="На главную">
-        <img src="logo.png" alt="" class="logo-icon">
-        <span class="logo-text">FiXiK WEB</span>
-    </button>
+
+<nav class="navbar">
+    <div class="logo" onclick="openTab('home')">
+        <img src="logo.png" alt="FiXiK CLXN" class="logo-icon">
+        <div class="logo-text">FiXiK WEB</div>
+    </div>
+
     <div class="nav-links">
         <button class="tab-btn active" data-tab="home" onclick="openTab('home')">Главная</button>
         <button class="tab-btn" data-tab="about" onclick="openTab('about')">О клане</button>
         <button class="tab-btn" data-tab="history" onclick="openTab('history')">Наш путь</button>
         <button class="tab-btn" data-tab="staff" onclick="openTab('staff')">Состав</button>
-        <button class="tab-btn" onclick="openModal('accountModal')">АККАУНТ</button>
-        <button class="settings-button" onclick="toggleSettings()" title="Настройки" aria-label="Настройки" aria-expanded="false" id="settingsBtn">⚙</button>
+        <button class="tab-btn" onclick="openAccount()">АККАУНТ</button>
+        <button class="settings-button" onclick="toggleSettings()" title="Настройки">⚙</button>
     </div>
 </nav>
- 
+
 <main>
- 
+
 <div id="tab-home" class="tab-page active">
     <header class="hero">
         <div class="hero-content">
-            <div class="label"><span class="label-dot"></span>MAJESTIC RP • MEMPHIS</div>
+            <div class="label">
+                <span class="label-dot"></span>
+                MAJESTIC RP • MEMPHIS
+            </div>
+
             <h1>FiXiK <span>CLXN</span></h1>
-            <p class="hero-description">FiXiK CLXN — клан на Majestic RP на сервере Memphis. Команда, характер и общая история.</p>
+
+            <p class="hero-description">
+                FiXiK CLXN — клан на Majestic RP на сервере Memphis.
+                Команда, характер и общая история.
+            </p>
+
             <div class="hero-buttons">
-                <button class="button-primary" onclick="openModal('joinModal')">ПОДАТЬ ЗАЯВКУ</button>
+                <button class="button-primary" onclick="openModal()">ПОДАТЬ ЗАЯВКУ</button>
                 <button class="button-secondary" onclick="openTab('history')">НАШ ПУТЬ</button>
             </div>
+
             <div class="stats">
                 <div class="stat"><h2>FiXiK CLXN</h2><p>CLAN</p></div>
                 <div class="stat"><h2>MEMPHIS</h2><p>SERVER</p></div>
@@ -212,70 +800,179 @@ footer{flex-direction:column;text-align:center}
         </div>
     </header>
 </div>
- 
+
 <div id="tab-about" class="tab-page">
     <section class="content-section">
         <div class="section-heading">
             <div class="section-tag">ABOUT CLAN</div>
             <h2>О клане</h2>
-            <p>FiXiK CLXN — это клан Majestic RP на сервере Memphis. Мы собираем людей, которые хотят играть вместе, развиваться и создавать свою историю.</p>
+            <p>
+                FiXiK CLXN — это клан Majestic RP на сервере Memphis.
+                Мы собираем людей, которые хотят играть вместе,
+                развиваться и создавать свою историю.
+            </p>
         </div>
+
         <div class="about-grid">
-            <div class="about-card"><div class="icon">💰</div><h3>О бабках</h3><p>«Сила в бабках именно по этому мы слабые.»</p></div>
-            <div class="about-card"><div class="icon">♛</div><h3>Компетитив</h3><p>«Когда мы регаем МЦЛ, все боятся попасться в нашу группу.»</p></div>
-            <div class="about-card"><div class="icon">◈</div><h3>Цитата</h3><p>«Если закрыть глаза, становится темно.»</p></div>
-            <div class="about-card"><div class="icon">✦</div><h3>Реальность</h3><p>«Кто рано встает — тому весь день спать хочется.»</p></div>
+            <div class="about-card">
+                <div class="icon">💰</div>
+                <h3>О бабках</h3>
+                <p>«Сила в бабках именно по этому мы слабые.»</p>
+            </div>
+            <div class="about-card">
+                <div class="icon">♛</div>
+                <h3>Компететив</h3>
+                <p>«Когда мы регаем МЦЛ, все боятся попасться в нашу группу.»</p>
+            </div>
+            <div class="about-card">
+                <div class="icon">◈</div>
+                <h3>Цитата</h3>
+                <p>«Если закрыть глаза, становится темно.»</p>
+            </div>
+            <div class="about-card">
+                <div class="icon">✦</div>
+                <h3>Реальность</h3>
+                <p>«Кто рано встает — тому весь день спать хочется.»</p>
+            </div>
         </div>
     </section>
 </div>
- 
+
 <div id="tab-history" class="tab-page">
     <section class="content-section">
         <div class="section-heading">
             <div class="section-tag">OUR HISTORY</div>
             <h2>Наш путь</h2>
-            <p>За каждым этапом стоит свой опыт, свои люди и свои моменты. Всё это постепенно привело нас к FiXiK CLXN.</p>
+            <p>
+                За каждым этапом стоит свой опыт, свои люди и свои моменты.
+                Всё это постепенно привело нас к FiXiK CLXN.
+            </p>
         </div>
+
         <div class="timeline">
-            <div class="timeline-item"><div class="timeline-marker">01</div><div class="timeline-card">
-                <div class="timeline-top"><span class="timeline-badge">FIRST CHAPTER</span><span class="timeline-server">SVO CLAN • PHOENIX</span></div>
-                <h3>GREENKILLAZ FAMQ</h3>
-                <p>Именно с GREENKILLAZ FAMQ началась важная часть нашего игрового пути. Первые серьёзные капты, командный вайб, эмоции и моменты, которые запоминаются надолго. Здесь мы получили первые впечатления от настоящей командной игры и почувствовали атмосферу большой семьи.</p>
-            </div></div>
-            <div class="timeline-item"><div class="timeline-marker">02</div><div class="timeline-card">
-                <div class="timeline-top"><span class="timeline-badge">NEXT STEP</span><span class="timeline-server">RONALDO</span></div>
-                <h3>FORBES</h3>
-                <p>Следующий этап нашего пути — Forbes. Новый опыт, новые знакомства и возможность продолжить развиваться в командной игре.</p>
-            </div></div>
-            <div class="timeline-item"><div class="timeline-marker">03</div><div class="timeline-card">
-                <div class="timeline-top"><span class="timeline-badge">TEAM BUILDING</span><span class="timeline-server">MEMPHIS</span></div>
-                <h3>ZENITH</h3>
-                <p>В Zenith мы начали наигрывать команду в группах. Постепенно появлялась сыгранность, понимание друг друга и более уверенная командная игра.</p>
-            </div></div>
-            <div class="timeline-item"><div class="timeline-marker">04</div><div class="timeline-card">
-                <div class="timeline-top"><span class="timeline-badge">EXPERIENCE</span><span class="timeline-server">PORTLAND</span></div>
-                <h3>SACRED</h3>
-                <p>Sacred стал ещё одним хорошим этапом. Получили полезный опыт, сыграли с разными игроками и вынесли для себя много нового.</p>
-            </div></div>
-            <div class="timeline-item"><div class="timeline-marker">05</div><div class="timeline-card">
-                <div class="timeline-top"><span class="timeline-badge">HIGH LEVEL</span><span class="timeline-server">MEMPHIS</span></div>
-                <h3>PSYCHOTROPIC</h3>
-                <p>Один из самых полезных этапов нашего пути. Мы получили очень хороший опыт, играя рядом с опытными коллерами и сильными игроками. Это помогло лучше понять капты, коммуникацию и то, как должна работать сыгранная команда.</p>
-            </div></div>
-            <div class="timeline-item"><div class="timeline-marker">06</div><div class="timeline-card">
-                <div class="timeline-top"><span class="timeline-badge">DIFFERENT PATHS</span><span class="timeline-server">RONALDO × MEMPHIS</span></div>
-                <h3>ROCKET × GACHIMOV</h3>
-                <p>В этот период Саня и Витос играли в Rocket, а Валера в это же время находился в Gachimov. Каждый продолжал набирать собственный опыт, который в дальнейшем пригодился для развития нашей команды.</p>
-            </div></div>
-            <div class="timeline-item"><div class="timeline-marker">07</div><div class="timeline-card current">
-                <div class="timeline-top"><span class="timeline-badge">CURRENT CHAPTER</span><span class="timeline-server">MEMPHIS • FIXIK CLXN</span></div>
-                <h3>НОВЫЙ ЭТАП — FiXiK CLXN</h3>
-                <p>Сейчас мы продолжаем наигрывать новичков в семьях попроще, чтобы они набирались опыта, привыкали к командной игре и постепенно становились сильнее. Наша цель — собрать сыгранный состав и двигаться дальше уже под собственным названием.</p>
-            </div></div>
+            <div class="timeline-item">
+                <div class="timeline-marker">01</div>
+                <div class="timeline-card">
+                    <div class="timeline-top">
+                        <span class="timeline-badge">FIRST CHAPTER</span>
+                        <span class="timeline-server">SVO CLAN • PHOENIX</span>
+                    </div>
+                    <h3>GREENKILLAZ FAMQ</h3>
+                    <p>
+                        Именно с GREENKILLAZ FAMQ началась важная часть нашего
+                        игрового пути. Первые серьёзные капты, командный вайб,
+                        эмоции и моменты, которые запоминаются надолго.
+                        Здесь мы получили первые впечатления от настоящей
+                        командной игры и почувствовали атмосферу большой семьи.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker">02</div>
+                <div class="timeline-card">
+                    <div class="timeline-top">
+                        <span class="timeline-badge">NEXT STEP</span>
+                        <span class="timeline-server">RONALDO</span>
+                    </div>
+                    <h3>FORBES</h3>
+                    <p>
+                        Следующий этап нашего пути — Forbes.
+                        Новый опыт, новые знакомства и возможность
+                        продолжить развиваться в командной игре.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker">03</div>
+                <div class="timeline-card">
+                    <div class="timeline-top">
+                        <span class="timeline-badge">TEAM BUILDING</span>
+                        <span class="timeline-server">MEMPHIS</span>
+                    </div>
+                    <h3>ZENITH</h3>
+                    <p>
+                        В Zenith мы начали наигрывать команду в группах.
+                        Постепенно появлялась сыгранность, понимание
+                        друг друга и более уверенная командная игра.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker">04</div>
+                <div class="timeline-card">
+                    <div class="timeline-top">
+                        <span class="timeline-badge">EXPERIENCE</span>
+                        <span class="timeline-server">PORTLAND</span>
+                    </div>
+                    <h3>SACRED</h3>
+                    <p>
+                        Sacred стал ещё одним хорошим этапом.
+                        Получили полезный опыт, сыграли с разными
+                        игроками и вынесли для себя много нового.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker">05</div>
+                <div class="timeline-card">
+                    <div class="timeline-top">
+                        <span class="timeline-badge">HIGH LEVEL</span>
+                        <span class="timeline-server">MEMPHIS</span>
+                    </div>
+                    <h3>PSYCHOTROPIC</h3>
+                    <p>
+                        Один из самых полезных этапов нашего пути.
+                        Мы получили очень хороший опыт, играя рядом
+                        с опытными коллерами и сильными игроками.
+                        Это помогло лучше понять капты, коммуникацию
+                        и то, как должна работать сыгранная команда.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker">06</div>
+                <div class="timeline-card">
+                    <div class="timeline-top">
+                        <span class="timeline-badge">DIFFERENT PATHS</span>
+                        <span class="timeline-server">RONALDO × MEMPHIS</span>
+                    </div>
+                    <h3>ROCKET × GACHIMOV</h3>
+                    <p>
+                        В этот период Саня и Витос играли в Rocket,
+                        а Валера в это же время находился в Gachimov.
+                        Каждый продолжал набирать собственный опыт,
+                        который в дальнейшем пригодился для развития
+                        нашей команды.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker">07</div>
+                <div class="timeline-card current">
+                    <div class="timeline-top">
+                        <span class="timeline-badge">CURRENT CHAPTER</span>
+                        <span class="timeline-server">MEMPHIS • FIXIK CLXN</span>
+                    </div>
+                    <h3>НОВЫЙ ЭТАП — FiXiK CLXN</h3>
+                    <p>
+                        Сейчас мы продолжаем наигрывать новичков в семьях
+                        попроще, чтобы они набирались опыта, привыкали
+                        к командной игре и постепенно становились сильнее.
+                        Наша цель — собрать сыгранный состав и двигаться
+                        дальше уже под собственным названием.
+                    </p>
+                </div>
+            </div>
         </div>
     </section>
 </div>
- 
+
 <div id="tab-staff" class="tab-page">
     <section class="content-section">
         <div class="section-heading">
@@ -283,27 +980,48 @@ footer{flex-direction:column;text-align:center}
             <h2>Состав</h2>
             <p>Нажми на должность, чтобы увидеть участников.</p>
         </div>
+
         <div class="staff-grid">
             <div class="staff-card">
-                <button class="staff-card-header" onclick="toggleStaff(this)" aria-expanded="false">
-                    <div class="staff-info"><div class="staff-number">01</div><div><h3>OWNER</h3><div class="staff-role-description">Руководство клана</div></div></div>
-                    <div class="staff-arrow" aria-hidden="true">▼</div>
+                <button class="staff-card-header" onclick="toggleStaff(this)">
+                    <div class="staff-info">
+                        <div class="staff-number">01</div>
+                        <div>
+                            <h3>OWNER</h3>
+                            <div class="staff-role-description">Руководство клана</div>
+                        </div>
+                    </div>
+                    <div class="staff-arrow">▼</div>
                 </button>
                 <div class="staff-members">
                     <div class="member"><span class="member-dot"></span>Valeriy Fixikz</div>
                     <div class="member"><span class="member-dot"></span>Borik Fixikz</div>
                 </div>
             </div>
+
             <div class="staff-card empty-card">
                 <div class="staff-card-header">
-                    <div class="staff-info"><div class="staff-number">02</div><div><h3>DEPUTY</h3><div class="staff-role-description">Заместители</div></div></div>
+                    <div class="staff-info">
+                        <div class="staff-number">02</div>
+                        <div>
+                            <h3>DEPUTY</h3>
+                            <div class="staff-role-description">Заместители</div>
+                        </div>
+                    </div>
                 </div>
                 <div class="empty-status">Пока что нету</div>
             </div>
+
             <div class="staff-card">
-                <button class="staff-card-header" onclick="toggleStaff(this)" aria-expanded="false">
-                    <div class="staff-info"><div class="staff-number">03</div><div><h3>MAIN</h3><div class="staff-role-description">Основной состав</div></div></div>
-                    <div class="staff-arrow" aria-hidden="true">▼</div>
+                <button class="staff-card-header" onclick="toggleStaff(this)">
+                    <div class="staff-info">
+                        <div class="staff-number">03</div>
+                        <div>
+                            <h3>MAIN</h3>
+                            <div class="staff-role-description">Основной состав</div>
+                        </div>
+                    </div>
+                    <div class="staff-arrow">▼</div>
                 </button>
                 <div class="staff-members">
                     <div class="member"><span class="member-dot"></span>Alexandr Fixik</div>
@@ -317,21 +1035,21 @@ footer{flex-direction:column;text-align:center}
         </div>
     </section>
 </div>
- 
+
 </main>
- 
+
 <footer>
     <div class="footer-logo">FiXiK CLXN</div>
-    <p>© <span id="year">2026</span> FiXiK CLXN • Majestic RP • Memphis</p>
+    <p>© 2026 FiXiK CLXN • Majestic RP • Memphis</p>
 </footer>
- 
+
 <div class="modal-overlay" id="joinModal">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
-        <button class="modal-close" onclick="closeModal('joinModal')" aria-label="Закрыть">×</button>
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()">×</button>
         <div class="section-tag">JOIN THE CLAN</div>
-        <h3 id="joinTitle">Вступить в FiXiK</h3>
+        <h3>Вступить в FiXiK</h3>
         <p>Заполни заявку, если хочешь присоединиться к нашему клану.</p>
- 
+
         <div class="criteria-box">
             <div class="criteria-title">КРИТЕРИИ ВСТУПЛЕНИЯ</div>
             <div class="criteria-row"><span>Возраст</span><strong>От 14 лет</strong></div>
@@ -339,230 +1057,308 @@ footer{flex-direction:column;text-align:center}
             <div class="criteria-row"><span>Откаты с ангара</span><strong>От 8 человек · 5 минут</strong></div>
             <div class="criteria-row"><span>Оружие</span><strong>Спешик + сайга</strong></div>
         </div>
- 
-        <form id="applicationForm" onsubmit="submitApplication(event)" novalidate>
-            <div class="form-group"><input type="text" id="nickname" placeholder="Игровой ник (например, Valera Fixik)" aria-label="Игровой ник" maxlength="32" autocomplete="off" required></div>
-            <div class="form-group"><input type="email" id="applicantEmail" placeholder="Твоя электронная почта" aria-label="Электронная почта" maxlength="254" autocomplete="email" required></div>
-            <div class="form-group"><input type="text" id="age" placeholder="Возраст" aria-label="Возраст" inputmode="numeric" maxlength="2" required></div>
-            <div class="form-group"><input type="text" id="discordName" placeholder="Твой Discord (username)" aria-label="Discord" maxlength="64" required></div>
-            <div class="form-group"><input type="url" id="recording" placeholder="Ссылка на откат с ангара (если есть)" aria-label="Ссылка на откат" maxlength="500"></div>
-            <div class="form-group"><textarea id="about" placeholder="Расскажи немного о себе" aria-label="О себе" rows="5" maxlength="1000" required></textarea></div>
-            <input type="text" id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
- 
-            <div class="form-error" id="formError" role="alert"></div>
-            <div class="form-success" id="formSuccess" role="status"></div>
- 
-            <button type="submit" class="button-primary" id="applicationSubmit" style="width:100%">ПОДАТЬ ЗАЯВКУ</button>
-            <div class="form-note">Заявка отправляется в базу данных FiXiK CLXN. После отправки её сможет рассмотреть руководство клана.</div>
+
+        <form id="applicationForm" onsubmit="submitApplication(event)">
+            <div class="form-group">
+                <input type="text" id="nickname" placeholder="Игровой ник (например, Valera Fixik)" maxlength="32" autocomplete="off" required>
+            </div>
+            <div class="form-group">
+                <input type="email" id="applicantEmail" placeholder="Твоя электронная почта" maxlength="254" autocomplete="email" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="age" placeholder="Возраст" inputmode="numeric" maxlength="2" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="discordName" placeholder="Твой Discord (username)" maxlength="64" required>
+            </div>
+            <div class="form-group">
+                <input type="url" id="recording" placeholder="Ссылка на откат с ангара (если есть)" maxlength="500">
+            </div>
+            <div class="form-group">
+                <textarea id="about" placeholder="Расскажи немного о себе" rows="5" maxlength="1000" required></textarea>
+            </div>
+
+            <div class="form-error" id="formError"></div>
+            <div class="form-success" id="formSuccess"></div>
+
+            <button type="submit" class="button-primary" id="applicationSubmit" style="width:100%;">
+                ПОДАТЬ ЗАЯВКУ
+            </button>
+
+            <div class="form-note">
+                Заявка отправляется в базу данных FiXiK CLXN.
+                После отправки её сможет рассмотреть руководство клана.
+            </div>
         </form>
     </div>
 </div>
- 
+
 <div class="modal-overlay" id="accountModal">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="accTitle">
-        <button class="modal-close" onclick="closeModal('accountModal')" aria-label="Закрыть">×</button>
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeAccount()">×</button>
         <div class="section-tag">FIXIK MEMBER SYSTEM</div>
-        <h3 id="accTitle">АККАУНТ</h3>
-        <p>Получи доступ к личному кабинету после одобрения заявки администрацией FiXiK CLXN.</p>
-        <div class="form-group"><input type="email" placeholder="Твоя электронная почта" aria-label="Электронная почта" disabled></div>
-        <div class="form-group"><input type="password" placeholder="Пароль" aria-label="Пароль" disabled></div>
-        <button class="button-primary" style="width:100%;opacity:.55;cursor:not-allowed" disabled>ВОЙТИ</button>
-        <p class="form-note">Регистрация и вход станут доступны после подключения системы аккаунтов.</p>
+        <h3>АККАУНТ</h3>
+        <p>
+            Получи доступ к личному кабинету после одобрения
+            заявки администрацией FiXiK CLXN.
+        </p>
+        <div class="form-group">
+            <input type="email" placeholder="Твоя электронная почта" disabled>
+        </div>
+        <div class="form-group">
+            <input type="password" placeholder="Пароль" disabled>
+        </div>
+        <button class="button-primary" style="width:100%;opacity:.55;cursor:not-allowed;" disabled>
+            ВОЙТИ
+        </button>
+        <p class="form-note">
+            Регистрация и вход станут доступны после подключения системы аккаунтов.
+        </p>
     </div>
 </div>
- 
+
+<div class="modal-overlay" id="adminModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeAdmin()">×</button>
+        <div class="section-tag">CONTROL CENTER</div>
+        <h3>ADMIN PANEL</h3>
+        <p>Предварительный макет панели управления FiXiK WEB.</p>
+        <div class="member">Заявки — подключим через Supabase</div>
+        <div class="member">Участники — подключим через Supabase</div>
+        <div class="member">История — подключим через Supabase</div>
+        <div class="member">Цитаты — подключим через Supabase</div>
+        <div class="member">Настройки сайта — подключим через Supabase</div>
+        <p class="form-note">
+            Это демонстрационный интерфейс, не настоящая защищённая админ-панель.
+        </p>
+    </div>
+</div>
+
 <div class="settings-panel" id="settingsPanel">
     <h3>НАСТРОЙКИ</h3>
-    <p style="color:#9293a0;font-size:12px">Выбери основной цвет сайта</p>
+    <p style="color:#9293a0;font-size:12px;">Выбери основной цвет сайта</p>
+
     <div class="color-options">
-        <button class="color-option" style="background:#8b5cf6" onclick="setTheme('#8b5cf6','#b49aff')" aria-label="Фиолетовый" title="Фиолетовый"></button>
-        <button class="color-option" style="background:#3b82f6" onclick="setTheme('#3b82f6','#93c5fd')" aria-label="Синий" title="Синий"></button>
-        <button class="color-option" style="background:#ef4444" onclick="setTheme('#ef4444','#fca5a5')" aria-label="Красный" title="Красный"></button>
-        <button class="color-option" style="background:#10b981" onclick="setTheme('#10b981','#6ee7b7')" aria-label="Зелёный" title="Зелёный"></button>
-        <button class="color-option" style="background:#ec4899" onclick="setTheme('#ec4899','#f9a8d4')" aria-label="Розовый" title="Розовый"></button>
-        <button class="color-option" style="background:#f59e0b" onclick="setTheme('#f59e0b','#fcd34d')" aria-label="Оранжевый" title="Оранжевый"></button>
-        <button class="color-option" style="background:#06b6d4" onclick="setTheme('#06b6d4','#67e8f9')" aria-label="Бирюзовый" title="Бирюзовый"></button>
-        <button class="color-option" style="background:#ffffff" onclick="setTheme('#ffffff','#dddddd')" aria-label="Белый" title="Белый"></button>
+        <button class="color-option" style="background:#8b5cf6" onclick="setTheme('#8b5cf6','#b49aff')" title="Фиолетовый"></button>
+        <button class="color-option" style="background:#3b82f6" onclick="setTheme('#3b82f6','#93c5fd')" title="Синий"></button>
+        <button class="color-option" style="background:#ef4444" onclick="setTheme('#ef4444','#fca5a5')" title="Красный"></button>
+        <button class="color-option" style="background:#10b981" onclick="setTheme('#10b981','#6ee7b7')" title="Зелёный"></button>
+        <button class="color-option" style="background:#ec4899" onclick="setTheme('#ec4899','#f9a8d4')" title="Розовый"></button>
+        <button class="color-option" style="background:#f59e0b" onclick="setTheme('#f59e0b','#fcd34d')" title="Оранжевый"></button>
+        <button class="color-option" style="background:#06b6d4" onclick="setTheme('#06b6d4','#67e8f9')" title="Бирюзовый"></button>
+        <button class="color-option" style="background:#ffffff" onclick="setTheme('#ffffff','#dddddd')" title="Белый"></button>
     </div>
+
     <p class="settings-caption">Выбранный цвет сохраняется в браузере.</p>
     <button class="settings-reset" onclick="resetTheme()">СБРОСИТЬ ЦВЕТ</button>
 </div>
- 
+
 <script>
 /* SUPABASE CONFIGURATION */
-const SUPABASE_FUNCTION_URL = "https://rbszxmgdralfpmnamiis.supabase.co/functions/v1/submit-application";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_xSy3FFpe_8XHwJCONDxRtQ_zDlnHkNB";
- 
-const $ = id => document.getElementById(id);
- 
-/* NAVIGATION (с адресами вида #history и кнопкой «Назад») */
-function openTab(tabName, fromHash) {
-    if (!$('tab-' + tabName)) tabName = 'home';
- 
-    document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
-    $('tab-' + tabName).classList.add('active');
- 
-    document.querySelectorAll('.tab-btn[data-tab]').forEach(b => {
-        const on = b.dataset.tab === tabName;
-        b.classList.toggle('active', on);
-        if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+
+const SUPABASE_FUNCTION_URL =
+    "https://rbszxmgdralfpmnamiis.supabase.co/functions/v1/submit-application";
+
+const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_xSy3FFpe_8XHwJCONDxRtQ_zDlnHkNB";
+
+/* NAVIGATION */
+
+function openTab(tabName) {
+    document.querySelectorAll('.tab-page').forEach(function(page) {
+        page.classList.remove('active');
     });
- 
-    if (!fromHash && location.hash !== '#' + tabName) location.hash = tabName;
-    window.scrollTo({top: 0, behavior: 'smooth'});
+
+    const selectedPage = document.getElementById('tab-' + tabName);
+
+    if (selectedPage) {
+        selectedPage.classList.add('active');
+    }
+
+    document.querySelectorAll('.tab-btn[data-tab]').forEach(function(button) {
+        button.classList.remove('active');
+
+        if (button.dataset.tab === tabName) {
+            button.classList.add('active');
+        }
+    });
+
+    window.scrollTo({top:0,behavior:'smooth'});
 }
-window.addEventListener('hashchange', () => openTab(location.hash.slice(1), true));
- 
+
 /* STAFF */
+
 function toggleStaff(button) {
     const card = button.closest('.staff-card');
+
     if (!card || card.classList.contains('empty-card')) return;
- 
-    const wasOpen = card.classList.contains('open');
-    document.querySelectorAll('.staff-card').forEach(c => {
-        c.classList.remove('open');
-        const h = c.querySelector('.staff-card-header[aria-expanded]');
-        if (h) h.setAttribute('aria-expanded', 'false');
+
+    const isOpen = card.classList.contains('open');
+
+    document.querySelectorAll('.staff-card').forEach(function(otherCard) {
+        otherCard.classList.remove('open');
     });
-    if (!wasOpen) {
+
+    if (!isOpen) {
         card.classList.add('open');
-        button.setAttribute('aria-expanded', 'true');
     }
 }
- 
-/* MODALS (фокус уходит в окно и возвращается обратно) */
-let lastFocus = null;
- 
-function openModal(id) {
-    lastFocus = document.activeElement;
-    $(id).classList.add('active');
-    document.body.style.overflow = 'hidden';
-    const first = $(id).querySelector('input:not([disabled]):not(.hp), .modal-close');
-    if (first) setTimeout(() => first.focus(), 50);
+
+/* JOIN MODAL */
+
+function openModal() {
+    document.getElementById('joinModal').classList.add('active');
+    document.body.style.overflow='hidden';
 }
- 
-function closeModal(id) {
-    $(id).classList.remove('active');
-    document.body.style.overflow = '';
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+
+function closeModal() {
+    document.getElementById('joinModal').classList.remove('active');
+    document.body.style.overflow='';
 }
- 
-function closeAllModals() {
-    ['joinModal', 'accountModal'].forEach(id => {
-        if ($(id).classList.contains('active')) closeModal(id);
-    });
+
+/* ACCOUNT */
+
+function openAccount() {
+    document.getElementById('accountModal').classList.add('active');
+    document.body.style.overflow='hidden';
 }
- 
+
+function closeAccount() {
+    document.getElementById('accountModal').classList.remove('active');
+    document.body.style.overflow='';
+}
+
+/* ADMIN PREVIEW */
+
+function closeAdmin() {
+    document.getElementById('adminModal').classList.remove('active');
+    document.body.style.overflow='';
+}
+
 /* SETTINGS */
-function toggleSettings(force) {
-    const panel = $('settingsPanel');
-    const open = typeof force === 'boolean' ? force : !panel.classList.contains('active');
-    panel.classList.toggle('active', open);
-    $('settingsBtn').setAttribute('aria-expanded', String(open));
+
+function toggleSettings() {
+    document.getElementById('settingsPanel').classList.toggle('active');
 }
- 
-function saveTheme(value) {
-    try {
-        if (value) localStorage.setItem('fixikTheme', value);
-        else localStorage.removeItem('fixikTheme');
-    } catch (e) {}
+
+function setTheme(primary,light) {
+    document.documentElement.style.setProperty('--purple',primary);
+    document.documentElement.style.setProperty('--purple-light',light);
+
+    const isWhite = primary.toLowerCase() === '#ffffff';
+
+    document.documentElement.style.setProperty(
+        '--accent-ink',
+        isWhite ? '#08090d' : '#ffffff'
+    );
+
+    localStorage.setItem('fixikTheme',JSON.stringify({
+        primary:primary,
+        light:light
+    }));
 }
- 
-function readTheme() {
-    try { return localStorage.getItem('fixikTheme'); } catch (e) { return null; }
-}
- 
-function applyTheme(primary, light) {
-    const root = document.documentElement.style;
-    root.setProperty('--purple', primary);
-    root.setProperty('--purple-light', light);
-    root.setProperty('--accent-ink', primary.toLowerCase() === '#ffffff' ? '#08090d' : '#ffffff');
-}
- 
-function setTheme(primary, light) {
-    applyTheme(primary, light);
-    saveTheme(JSON.stringify({primary: primary, light: light}));
-}
- 
+
 function resetTheme() {
-    saveTheme(null);
-    applyTheme('#8b5cf6', '#b49aff');
+    localStorage.removeItem('fixikTheme');
+    setTheme('#8b5cf6','#b49aff');
 }
- 
+
 function loadTheme() {
-    const saved = readTheme();
+    const saved=localStorage.getItem('fixikTheme');
+
     if (!saved) return;
+
     try {
-        const t = JSON.parse(saved);
-        if (/^#[0-9a-f]{6}$/i.test(t.primary) && /^#[0-9a-f]{6}$/i.test(t.light)) {
-            applyTheme(t.primary, t.light);
+        const theme=JSON.parse(saved);
+
+        if (theme.primary && theme.light) {
+            setTheme(theme.primary,theme.light);
         }
-    } catch (e) {
+    } catch(error) {
         console.warn('Не удалось загрузить тему');
     }
 }
- 
-/* INPUT FILTERS */
-$('nickname').addEventListener('input', function () {
-    this.value = this.value.replace(/[^A-Za-z ]/g, '').replace(/\s{2,}/g, ' ').replace(/^\s+/, '');
+
+/* APPLICATION INPUT VALIDATION */
+
+document.getElementById('nickname').addEventListener('input',function() {
+    this.value = this.value
+        .replace(/[^A-Za-z ]/g,'')
+        .replace(/\s{2,}/g,' ')
+        .replace(/^\s+/,'');
 });
-$('age').addEventListener('input', function () {
-    this.value = this.value.replace(/[^0-9]/g, '').slice(0, 2);
+
+document.getElementById('age').addEventListener('input',function() {
+    this.value = this.value.replace(/[^0-9]/g,'').slice(0,2);
 });
- 
+
 /* APPLICATION — SUPABASE */
+
 async function submitApplication(event) {
     event.preventDefault();
- 
-    if ($('website').value) return; // ловушка для ботов
- 
-    const nickname = $('nickname').value.trim();
-    const email = $('applicantEmail').value.trim().toLowerCase();
-    const age = $('age').value.trim();
-    const discordName = $('discordName').value.trim();
-    const recording = $('recording').value.trim();
-    const about = $('about').value.trim();
- 
-    const error = $('formError');
-    const success = $('formSuccess');
-    const button = $('applicationSubmit');
- 
+
+    const nickname = document.getElementById('nickname').value.trim();
+    const email = document.getElementById('applicantEmail').value.trim().toLowerCase();
+    const age = document.getElementById('age').value.trim();
+    const discordName = document.getElementById('discordName').value.trim();
+    const recording = document.getElementById('recording').value.trim();
+    const about = document.getElementById('about').value.trim();
+
+    const error = document.getElementById('formError');
+    const success = document.getElementById('formSuccess');
+    const button = document.getElementById('applicationSubmit');
+
     error.classList.remove('active');
     error.textContent = '';
     success.classList.remove('active');
     success.textContent = '';
- 
+
     function showError(message) {
         error.textContent = message;
         error.classList.add('active');
     }
- 
+
     if (!/^[A-Za-z]+(?: [A-Za-z]+)*$/.test(nickname)) {
-        return showError('Ник должен содержать только английские буквы и пробелы. Пример: Valera Fixik.');
+        showError('Ник должен содержать только английские буквы и пробелы. Пример: Valera Fixik.');
+        return;
     }
+
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        return showError('Укажи правильный адрес электронной почты.');
+        showError('Укажи правильный адрес электронной почты.');
+        return;
     }
+
     if (!/^\d{1,2}$/.test(age) || Number(age) < 14 || Number(age) > 99) {
-        return showError('Возраст должен быть числом от 14 до 99.');
+        showError('Возраст должен быть числом от 14 до 99!');
+        return;
     }
+
     if (discordName.length < 2 || discordName.length > 64) {
-        return showError('Проверь свой Discord.');
+        showError('Проверь свой Discord.');
+        return;
     }
+
     if (about.length < 1 || about.length > 1000) {
-        return showError('Заполни описание. Максимум 1000 символов.');
+        showError('Заполни описание. Максимум 1000 символов.');
+        return;
     }
+
     if (recording) {
         try {
-            if (new URL(recording).protocol !== 'https:') throw new Error();
-        } catch (e) {
-            return showError('Укажи правильную HTTPS-ссылку на откат.');
+            const url = new URL(recording);
+
+            if (url.protocol !== 'https:') {
+                throw new Error();
+            }
+        } catch {
+            showError('Укажи правильную HTTPS-ссылку на откат.');
+            return;
         }
     }
- 
+
     button.disabled = true;
     button.textContent = 'ОТПРАВЛЯЕМ...';
- 
+
     try {
         const response = await fetch(SUPABASE_FUNCTION_URL, {
             method: 'POST',
@@ -579,53 +1375,74 @@ async function submitApplication(event) {
                 about: about
             })
         });
- 
+
         let result = {};
+
         try {
             result = await response.json();
-        } catch (e) {
+        } catch {
             throw new Error('Сервер вернул неправильный ответ.');
         }
- 
+
         if (!response.ok || !result.success) {
-            throw new Error(result.error || 'Ошибка отправки заявки: ' + response.status);
+            throw new Error(
+                result.error || 'Ошибка отправки заявки: ' + response.status
+            );
         }
- 
-        success.textContent = 'Заявка отправлена. Руководство рассмотрит её.';
+
+        success.textContent = 'Заявка успешно отправлена! Руководство рассмотрит её.';
         success.classList.add('active');
-        $('applicationForm').reset();
+
+        document.getElementById('applicationForm').reset();
+
     } catch (e) {
-        showError(e.message || 'Не удалось отправить заявку. Попробуй позже.');
+        showError(
+            e.message || 'Не удалось отправить заявку. Попробуй позже.'
+        );
     } finally {
         button.disabled = false;
         button.textContent = 'ПОДАТЬ ЗАЯВКУ';
     }
 }
- 
-/* GLOBAL HANDLERS */
-document.addEventListener('click', function (event) {
-    if (event.target.classList.contains('modal-overlay')) closeModal(event.target.id);
- 
-    const panel = $('settingsPanel');
-    if (panel.classList.contains('active') && !panel.contains(event.target) && !$('settingsBtn').contains(event.target)) {
-        toggleSettings(false);
+
+/* CLOSE MODALS */
+
+document.addEventListener('click',function(event) {
+    const join=document.getElementById('joinModal');
+    const account=document.getElementById('accountModal');
+    const admin=document.getElementById('adminModal');
+    const settings=document.getElementById('settingsPanel');
+    const settingsButton=document.querySelector('.settings-button');
+
+    if (event.target===join) closeModal();
+    if (event.target===account) closeAccount();
+    if (event.target===admin) closeAdmin();
+
+    if (
+        settings.classList.contains('active') &&
+        !settings.contains(event.target) &&
+        !settingsButton.contains(event.target)
+    ) {
+        settings.classList.remove('active');
     }
 });
- 
-document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') {
-        closeAllModals();
-        toggleSettings(false);
+
+document.addEventListener('keydown',function(event) {
+    if (event.key==='Escape') {
+        closeModal();
+        closeAccount();
+        closeAdmin();
+        document.getElementById('settingsPanel').classList.remove('active');
     }
 });
- 
+
 /* START */
-document.addEventListener('DOMContentLoaded', function () {
+
+document.addEventListener('DOMContentLoaded',function() {
     loadTheme();
-    $('year').textContent = new Date().getFullYear();
-    openTab(location.hash.slice(1) || 'home', true);
+    openTab('home');
 });
 </script>
+
 </body>
 </html>
- 
