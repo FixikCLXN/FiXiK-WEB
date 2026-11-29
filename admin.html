@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -399,7 +400,8 @@ button {
         <button
             id="loginButton"
             class="login-button"
-            type="button" data-action="login"
+            type="button"
+            data-action="login"
         >
             Войти
         </button>
@@ -426,7 +428,8 @@ button {
 
             <button
                 class="btn"
-                type="button" data-action="logout"
+                type="button"
+                data-action="logout"
             >
                 Выйти
             </button>
@@ -514,35 +517,40 @@ button {
 
                     <button
                         class="btn btn-purple"
-                        type="button" data-filter="all"
+                        type="button"
+                        data-filter="all"
                     >
                         Все
                     </button>
 
                     <button
                         class="btn"
-                        type="button" data-filter="pending"
+                        type="button"
+                        data-filter="pending"
                     >
                         Ожидают
                     </button>
 
                     <button
                         class="btn"
-                        type="button" data-filter="approved"
+                        type="button"
+                        data-filter="approved"
                     >
                         Одобрены
                     </button>
 
                     <button
                         class="btn"
-                        type="button" data-filter="rejected"
+                        type="button"
+                        data-filter="rejected"
                     >
                         Отклонены
                     </button>
 
                     <button
                         class="btn"
-                        type="button" data-action="refresh"
+                        type="button"
+                        data-action="refresh"
                     >
                         ↻ Обновить
                     </button>
@@ -759,6 +767,7 @@ async function loadApplications() {
                 id,
                 user_id,
                 nickname,
+                email,
                 age,
                 discord,
                 about,
@@ -950,6 +959,10 @@ function renderApplication(application) {
 
                     <div class="meta">
 
+                        Email:
+                        ${escapeHtml(application.email || "—")}
+                        <br>
+
                         Возраст:
                         ${escapeHtml(String(application.age ?? "—"))}
                         <br>
@@ -977,7 +990,10 @@ function renderApplication(application) {
                         ? `
                             <button
                                 class="btn btn-green"
-                                type="button" data-action="status" data-id="${application.id}" data-status="approved"
+                                type="button"
+                                data-action="status"
+                                data-id="${application.id}"
+                                data-status="approved"
                             >
                                 ✓ Одобрить
                             </button>
@@ -991,7 +1007,10 @@ function renderApplication(application) {
                         ? `
                             <button
                                 class="btn btn-red"
-                                type="button" data-action="status" data-id="${application.id}" data-status="rejected"
+                                type="button"
+                                data-action="status"
+                                data-id="${application.id}"
+                                data-status="rejected"
                             >
                                 ✕ Отклонить
                             </button>
@@ -1002,7 +1021,9 @@ function renderApplication(application) {
 
                     <button
                         class="btn btn-gray"
-                        type="button" data-action="delete" data-id="${application.id}"
+                        type="button"
+                        data-action="delete"
+                        data-id="${application.id}"
                     >
                         🗑 Удалить
                     </button>
@@ -1039,16 +1060,137 @@ async function changeStatus(id, status) {
     if (!confirm(
         `Точно ${text} эту заявку?`
     )) {
+        return;
+    }
+
+
+    // ========================================
+    // APPROVE APPLICATION
+    // ========================================
+
+    if (status === "approved") {
+
+        hideGlobalError();
+
+        const button = document.querySelector(
+            `[data-action="status"][data-id="${id}"][data-status="approved"]`
+        );
+
+        if (button) {
+            button.disabled = true;
+            button.textContent = "Одобрение...";
+        }
+
+
+        try {
+
+            const {
+                data: {
+                    session
+                }
+            } = await supabaseClient.auth.getSession();
+
+
+            if (!session) {
+
+                showGlobalError(
+                    "Сессия закончилась. Войдите в админ-панель заново."
+                );
+
+                return;
+            }
+
+
+            const {
+                data,
+                error
+            } = await supabaseClient.functions.invoke(
+                "approve-application",
+                {
+                    body: {
+                        application_id: id
+                    }
+                }
+            );
+
+
+            if (error) {
+
+                console.error(
+                    "approve-application error:",
+                    error
+                );
+
+                showGlobalError(
+                    "Не удалось одобрить заявку: " +
+                    error.message
+                );
+
+                return;
+            }
+
+
+            if (!data || !data.success) {
+
+                console.error(
+                    "Approval failed:",
+                    data
+                );
+
+                showGlobalError(
+                    data?.error ||
+                    "Не удалось одобрить заявку."
+                );
+
+                return;
+            }
+
+
+            alert(
+                "Заявка одобрена!\n\n" +
+                "Аккаунт создан.\n" +
+                "Письмо отправлено на email игрока."
+            );
+
+
+            await loadApplications();
+
+        } catch (error) {
+
+            console.error(
+                "Unexpected approval error:",
+                error
+            );
+
+            showGlobalError(
+                "Произошла ошибка при одобрении заявки."
+            );
+
+        } finally {
+
+            if (button) {
+                button.disabled = false;
+                button.textContent = "✓ Одобрить";
+            }
+        }
+
 
         return;
     }
 
 
+    // ========================================
+    // REJECT
+    // ========================================
+    // Пока используется старая логика.
+    // Позже подключим reject-application
+    // с отправкой письма пользователю.
+
     const { error } =
         await supabaseClient
             .from("applications")
             .update({
-                status: status
+                status: "rejected"
             })
             .eq("id", id);
 
@@ -1079,7 +1221,6 @@ async function deleteApplication(id) {
     if (!confirm(
         "Удалить эту заявку навсегда?"
     )) {
-
         return;
     }
 
@@ -1191,52 +1332,89 @@ function escapeAttribute(value) {
 
 
 // ============================================
-// START
+// BUTTON HANDLER
 // ============================================
 
-
-// Обработчик кнопок. Делегирование работает и для карточек,
-// которые создаются заново после фильтрации или обновления.
 document.addEventListener("click", async (event) => {
-    const button = event.target.closest("button");
+
+    const button =
+        event.target.closest("button");
+
     if (!button) return;
 
+
     if (button.dataset.action === "login") {
+
         await login();
+
         return;
     }
+
 
     if (button.dataset.action === "logout") {
+
         await logout();
+
         return;
     }
+
 
     if (button.dataset.action === "refresh") {
+
         await loadApplications();
+
         return;
     }
+
 
     if (button.dataset.filter) {
-        setFilter(button.dataset.filter);
 
-        document.querySelectorAll("[data-filter]").forEach((item) => {
-            item.classList.toggle(
-                "btn-purple",
-                item.dataset.filter === currentFilter
-            );
-        });
+        setFilter(
+            button.dataset.filter
+        );
+
+
+        document
+            .querySelectorAll("[data-filter]")
+            .forEach((item) => {
+
+                item.classList.toggle(
+                    "btn-purple",
+                    item.dataset.filter === currentFilter
+                );
+
+            });
+
         return;
     }
+
 
     if (button.dataset.action === "status") {
-        await changeStatus(Number(button.dataset.id), button.dataset.status);
+
+        await changeStatus(
+            Number(button.dataset.id),
+            button.dataset.status
+        );
+
         return;
     }
 
+
     if (button.dataset.action === "delete") {
-        await deleteApplication(Number(button.dataset.id));
+
+        await deleteApplication(
+            Number(button.dataset.id)
+        );
+
+        return;
     }
+
 });
+
+
+// ============================================
+// START
+// ============================================
 
 checkSession();
 
@@ -1244,3 +1422,4 @@ checkSession();
 
 </body>
 </html>
+```
